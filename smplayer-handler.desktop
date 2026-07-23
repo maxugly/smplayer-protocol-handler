@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=SMPlayer URL Handler
+Exec=smplayer-handler %u
+Type=Application
+MimeType=x-scheme-handler/smplayer;
+NoDisplay=true

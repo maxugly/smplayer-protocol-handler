@@ -1,0 +1,16 @@
+#!/bin/sh
+# SMPlayer Protocol Handler
+# Strips smplayer:// and decodes the URL before passing to SMPlayer
+
+url="${1#smplayer://}"
+
+# Decode URL (handles %3A %2F etc.)
+if command -v python3 >/dev/null 2>&1; then
+    url=$(python3 -c '
+import sys
+from urllib.parse import unquote
+print(unquote(sys.argv[1]))
+' "$url" 2>/dev/null || echo "$url")
+fi
+
+exec smplayer "$url"
